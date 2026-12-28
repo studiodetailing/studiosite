@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+html.dark {
+  --bg: #0d0d0f;
+  --bg-alt: #151517;
+  --surface: #1b1b1e;
+  --surface-2: #232326;
+  --border: #2c2c30;
+  --text: #f2f1ee;
+  --text-muted: #a8a6a1;
+  --text-subtle: #6e6c68;
+  --accent: #ff7a3d;
+  --accent-strong: #e85d25;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html.light {
+  --bg: #f8f7f4;
+  --bg-alt: #efede8;
+  --surface: #ffffff;
+  --surface-2: #f3f1ec;
+  --border: #e0ddd4;
+  --text: #141416;
+  --text-muted: #57544e;
+  --text-subtle: #78756e;
+  --accent: #e85d25;
+  --accent-strong: #cf4b16;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes shineSweep {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  transition: none;
+}
+
+.btn-shine:hover::after {
+  animation: shineSweep 0.75s ease forwards;
+}
+
+.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #25d366;
+  animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  z-index: -1;
+}
+
+.hero-grid-bg {
+  background-image:
+    radial-gradient(circle at 75% 25%, rgba(255, 122, 61, 0.16), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(255, 122, 61, 0.08), transparent 40%);
 }
